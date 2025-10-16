@@ -1,0 +1,24 @@
+# scripts/hparams.yaml
+seed: 42
+epochs: 20
+batch_size: 64
+accum_steps: 1
+lr: 0.001
+weight_decay: 0.0001
+
+# 入力シェイプ / データ設定
+K: 10               # 0.33秒（30fps）
+dilation: 1         # 1=間引きなし
+num_workers: 4
+
+# モデル設定
+emb_dim: 128
+hidden: 256
+num_layers: 1
+dropout: 0.1
+
+# パス設定
+train_index: "data/precomputed/index/train_index.csv"
+val_index:   "data/precomputed/index/val_index.csv"
+flow_dir:    "data/precomputed/flow_npy"
+outdir:      "runs/flow_gru_K10-2"
