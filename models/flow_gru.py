@@ -27,8 +27,13 @@ class FlowGRURegressor(nn.Module):
     def __init__(self, emb_dim=128, hidden=256, num_layers=1, dropout=0.1):
         super().__init__()
         self.embedder = FlowEmbeddingCNN(in_channels=2, emb_dim=emb_dim)
-        self.gru = nn.GRU(input_size=emb_dim, hidden_size=hidden,
-                          num_layers=num_layers, batch_first=True, dropout=0.0 if num_layers==1 else dropout)
+        self.gru = nn.GRU(
+            input_size=emb_dim,
+            hidden_size=hidden,
+            num_layers=num_layers,
+            batch_first=True,
+            dropout=0.0 if num_layers==1 else dropout
+        )
         self.head = nn.Sequential(
             nn.Linear(hidden, hidden),
             nn.ReLU(inplace=True),
